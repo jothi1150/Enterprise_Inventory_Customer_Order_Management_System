@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Management</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        .container {
+            width: 450px;
+            margin: 60px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #263445;
+            margin-bottom: 25px;
+        }
+
+        .back {
+            display: inline-block;
+            padding: 9px 18px;
+            background-color: #64748b;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .back:hover {
+            background-color: #475569;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        form input,
+        form select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        form input:focus,
+        form select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        {% if order_form %}
+
+        <h1>Enterprise Add Order Form</h1>
+
+        <a href="{% url 'allorders' %}" class="back">← Back</a>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ order_form }}
+
+            <button type="submit">Add Order</button>
+
+        </form>
+
+        {% else %}
+
+        <h1>Enterprise Edit Order Form</h1>
+
+        <a href="{% url 'allorders' %}" class="back">← Back</a>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ edit_order_form }}
+
+            <button type="submit">Edit Order</button>
+
+        </form>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
+```

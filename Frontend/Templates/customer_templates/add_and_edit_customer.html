@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Management System</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #F4F1FA;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 48px 15px;
+        }
+
+        /* Main Card */
+
+        .customer-card {
+            width: 100%;
+            max-width: 546px;
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(65, 45, 100, 0.15);
+        }
+
+        /* Add Customer Header */
+
+        .add-header {
+            background-color: #6C4AB6;
+            color: white;
+            text-align: center;
+            padding: 18px;
+        }
+
+        /* Edit Customer Header */
+
+        .edit-header {
+            background-color: #008C95;
+            color: white;
+            text-align: center;
+            padding: 18px;
+        }
+
+        .header-title {
+            font-size: 27px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .header-subtitle {
+            font-size: 15px;
+            margin: 5px 0 0;
+        }
+
+        /* Card Body */
+
+        .card-body {
+            padding: 24px;
+        }
+
+        /* Back Button */
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #51436B;
+            border: 1px solid #A99ABF;
+            padding: 9px 14px;
+            border-radius: 7px;
+            margin-bottom: 27px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #EAE3F5;
+            color: #6C4AB6;
+        }
+
+        /* Section Heading */
+
+        .section-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #51436B;
+            margin-bottom: 12px;
+        }
+
+        /* Form Styling */
+
+        form p {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 15px;
+            padding: 0;
+        }
+
+        form label {
+            width: 112px;
+            flex-shrink: 0;
+            font-size: 15px;
+            color: #444;
+        }
+
+        form input,
+        form select,
+        form textarea {
+            width: 190px;
+            padding: 7px;
+            border: 1px solid #B9AEC9;
+            border-radius: 5px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        form input:focus,
+        form select:focus,
+        form textarea:focus {
+            border-color: #6C4AB6;
+            box-shadow: 0 0 4px rgba(108, 74, 182, 0.3);
+        }
+
+        /* Form Error Messages */
+
+        .errorlist {
+            color: #D6336C;
+            font-size: 13px;
+            margin: 5px 0;
+            padding-left: 20px;
+        }
+
+        /* Submit Button */
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            padding: 11px;
+            border-radius: 7px;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* Add Button */
+
+        .add-btn {
+            background-color: #6C4AB6;
+        }
+
+        .add-btn:hover {
+            background-color: #563795;
+        }
+
+        /* Edit Button */
+
+        .edit-btn {
+            background-color: #008C95;
+        }
+
+        .edit-btn:hover {
+            background-color: #006D75;
+        }
+
+        /* Footer */
+
+        .card-footer {
+            text-align: center;
+            background-color: #F2EFF7;
+            border-top: 1px solid #DED6EA;
+            padding: 12px;
+            color: #655879;
+            font-size: 14px;
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 500px) {
+
+            body {
+                padding: 25px 12px;
+            }
+
+            .card-body {
+                padding: 18px;
+            }
+
+            form p {
+                display: block;
+                margin-bottom: 15px;
+            }
+
+            form label {
+                display: block;
+                width: 100%;
+                margin-bottom: 7px;
+            }
+
+            form input,
+            form select,
+            form textarea {
+                width: 100%;
+            }
+
+            .header-title {
+                font-size: 24px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="customer-card">
+
+        {% if customer_form %}
+
+        <!-- ADD CUSTOMER PAGE -->
+
+        <div class="add-header">
+
+            <h1 class="header-title">
+                Add Customer
+            </h1>
+
+            <p class="header-subtitle">
+                Enter New Customer Details
+            </p>
+
+        </div>
+
+        <div class="card-body">
+
+            <a href="{% url 'allcustomers' %}" class="back-btn">
+                &larr; Back
+            </a>
+
+            <div class="section-title">
+                Customer Details
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {{ customer_form.as_p }}
+
+                <button type="submit" class="submit-btn add-btn">
+                    Add Customer
+                </button>
+
+            </form>
+
+        </div>
+
+        {% else %}
+
+        <!-- EDIT CUSTOMER PAGE -->
+
+        <div class="edit-header">
+
+            <h1 class="header-title">
+                Edit Customer
+            </h1>
+
+            <p class="header-subtitle">
+                Update Customer Details
+            </p>
+
+        </div>
+
+        <div class="card-body">
+
+            <a href="{% url 'allcustomers' %}" class="back-btn">
+                &larr; Back
+            </a>
+
+            <div class="section-title">
+                Customer Details
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {{ edit_customer_form.as_p }}
+
+                <button type="submit" class="submit-btn edit-btn">
+                    Update Customer
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endif %}
+
+        <!-- FOOTER -->
+
+        <div class="card-footer">
+            Customer Management System
+        </div>
+
+    </div>
+
+</body>
+
+</html>
